@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Maison du Mobile — Vendre mon smartphone</title>
+  <meta name="description" content="Estimez votre smartphone en 30 secondes et vendez-le à La Maison du Mobile. Paiement rapide après validation en atelier.">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#131b2d;
+      --muted:#94a3b8;
+      --text:#e6edf6;
+      --accent:#30d5c8; /* turquoise */
+      --accent2:#7c5cff; /* violet */
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --ok:#22c55e;
+      --stroke:rgba(255,255,255,0.08);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1220 0%,#0e1830 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+    a{color:var(--accent);text-decoration:none}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(11,18,32,.7);
+      border-bottom:1px solid var(--stroke);
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      display:grid;place-items:center;
+      width:38px;height:38px;border-radius:12px;
+      background: radial-gradient(100% 100% at 0% 0%, var(--accent) 0%, #2cc2b7 60%, #1c8f86 100%);
+      box-shadow: inset 0 0 18px rgba(255,255,255,.35), 0 6px 18px rgba(48,213,200,.35);
+      color:#0a0f1a;font-weight:900;
+    }
+    .brand h1{font-size:18px;margin:0;letter-spacing:.4px}
+    .brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:12px;border:1px solid var(--stroke);
+      background:#0f172a;color:var(--text);cursor:pointer;font-weight:600;
+      box-shadow:var(--shadow);
+      transition:transform .05s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.16)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent) 0%, var(--accent2) 100%);color:#0a0f1a;border:none}
+    .btn.ghost{background:transparent}
+    .hero{padding:48px 0 14px}
+    .headline{display:grid;gap:12px}
+    .headline h2{font-size:36px;line-height:1.15;margin:0;font-weight:800;letter-spacing:.3px}
+    .headline p{color:var(--muted);margin:0;font-size:15px}
+    .grid{display:grid;gap:18px;grid-template-columns:1.2fr .8fr;margin:24px 0 34px}
+    @media (max-width: 980px){.grid{grid-template-columns:1fr}.hero{padding-top:28px}}
+    .card{background:linear-gradient(180deg,#111a2d 0%, #0e1627 100%);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card .body{padding:18px}
+    .card h3{margin:0 0 8px 0;font-size:18px}
+    .divider{height:1px;background:var(--stroke);margin:12px 0 16px}
+    .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .step{background:#0e1627;border:1px solid var(--stroke);border-radius:14px;padding:12px;display:grid;gap:6px;min-height:86px}
+    .step .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111a2d;border:1px solid var(--stroke);font-size:12px}
+    .muted{color:var(--muted)}
+    label{font-weight:600;font-size:14px}
+    select, input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea{
+      width:100%;padding:12px 12px;border-radius:12px;background:#0f172a;border:1px solid var(--stroke);color:var(--text);outline:none
+    }
+    textarea{min-height:90px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width: 780px){.row{grid-template-columns:1fr}}
+    .options{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{padding:10px 12px;border-radius:999px;border:1px solid var(--stroke);cursor:pointer;background:#0f172a}
+    .pill input{display:none}
+    .pill.active{border-color:rgba(255,255,255,.18);background:linear-gradient(180deg,#131b2d, #0d1526)}
+    .priceBox{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(48,213,200,.1),rgba(124,92,255,.1));padding:14px 16px;border-radius:14px;border:1px dashed rgba(255,255,255,.18)}
+    .price{font-size:28px;font-weight:900}
+    .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--stroke);padding:6px 10px;border-radius:999px;background:#0e1627;color:var(--muted);font-size:12px}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+    @media (max-width:980px){.features{grid-template-columns:1fr}}
+    .feature{background:#0e1627;border:1px solid var(--stroke);border-radius:14px;padding:14px;display:grid;gap:6px}
+    footer{padding:26px 0 46px;border-top:1px solid var(--stroke);margin-top:26px}
+    .check{display:flex;gap:12px;align-items:flex-start}
+    .check input{margin-top:4px}
+    .note{font-size:12px;color:var(--muted)}
+    .success{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08);padding:12px;border-radius:12px;margin-top:10px;display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div>
+          <h1>La Maison du Mobile</h1>
+          <small>7 rue des Anciens Combattants, 33112 Cissac‑Médoc · 06 70 53 11 91</small>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn ghost" href="#faq">FAQ</a>
+        <a class="btn primary" href="#estimation">Commencer l’estimation</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="container hero">
+    <div class="headline">
+      <span class="badge">Reprise smartphone</span>
+      <h2>Vendre mon smartphone</h2>
+      <p>Estimez votre appareil en <strong>30 secondes</strong>, déposez‑le en boutique ou expédiez‑le, et soyez payé rapidement après validation en atelier.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="body">
+          <div class="steps">
+            <div class="step"><div class="num">1</div><strong>Estimer</strong><span class="muted">Marque, modèle, état</span></div>
+            <div class="step"><div class="num">2</div><strong>Coordonnées</strong><span class="muted">Contact & adresse</span></div>
+            <div class="step"><div class="num">3</div><strong>Envoi / Dépôt</strong><span class="muted">Point relais ou boutique</span></div>
+            <div class="step"><div class="num">4</div><strong>Validation</strong><span class="muted">Contrôle atelier</span></div>
+            <div class="step"><div class="num">5</div><strong>Paiement</strong><span class="muted">Virement sous 24h ouvrées*</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="body">
+          <h3>Pourquoi nous choisir ?</h3>
+          <div class="divider"></div>
+          <div class="features">
+            <div class="feature"><strong>Rapide</strong><span class="muted">Estimation immédiate et règlement express après contrôle.</span></div>
+            <div class="feature"><strong>Local</strong><span class="muted">Traitement en Médoc, service client technique et réactif.</span></div>
+            <div class="feature"><strong>Éco‑responsable</strong><span class="muted">On prolonge la vie de vos appareils, moins de déchets.</span></div>
+          </div>
+          <p class="note">*Après réception/dépôt et validation de l’état déclaré.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimation" class="container">
+    <div class="card">
+      <div class="body">
+        <h3>1) Votre appareil</h3>
+        <div class="divider"></div>
+
+        <div class="row">
+          <div>
+            <label for="brand">Marque</label>
+            <select id="brand"></select>
+          </div>
+          <div>
+            <label for="model">Modèle</label>
+            <select id="model"></select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label for="capacity">Capacité</label>
+            <select id="capacity"></select>
+          </div>
+          <div>
+            <label>Débloqué tout opérateur ?</label>
+            <div class="options" id="unlocked">
+              <label class="pill"><input type="radio" name="unlocked" value="yes">Oui</label>
+              <label class="pill"><input type="radio" name="unlocked" value="no">Non</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label>Fonctionnel ?</label>
+            <div class="options" id="working">
+              <label class="pill"><input type="radio" name="working" value="yes">Oui</label>
+              <label class="pill"><input type="radio" name="working" value="no">Non</label>
+            </div>
+            <p class="note">Cochez « non » si l’appareil ne s’allume pas/charge pas, ne capte pas, FaceID/TouchID HS, etc.</p>
+          </div>
+          <div>
+            <label>État de l’écran</label>
+            <div class="options" id="screen">
+              <label class="pill"><input type="radio" name="screen" value="like_new">Comme neuf</label>
+              <label class="pill"><input type="radio" name="screen" value="micro">Micro‑rayures</label>
+              <label class="pill"><input type="radio" name="screen" value="scratched">Rayures</label>
+              <label class="pill"><input type="radio" name="screen" value="broken">Cassé</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label>État de la face arrière</label>
+            <div class="options" id="back">
+              <label class="pill"><input type="radio" name="back" value="like_new">Comme neuve</label>
+              <label class="pill"><input type="radio" name="back" value="micro">Micro‑rayures</label>
+              <label class="pill"><input type="radio" name="back" value="scratched">Rayures</label>
+              <label class="pill"><input type="radio" name="back" value="broken">Cassée</label>
+            </div>
+          </div>
+          <div>
+            <label for="notes">Précisions (facultatif)</label>
+            <textarea id="notes" placeholder="Ex : écran changé, batterie neuve, boîte et accessoires..."></textarea>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="priceBox">
+          <div>
+            <div class="muted">Notre meilleure estimation</div>
+            <div class="price"><span id="price">—</span> €</div>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#infos" id="toInfos">Continuer</a>
+          </div>
+        </div>
+        <p class="note">Le montant affiché est une estimation basée sur l’état déclaré et peut faire l’objet d’un ajustement après contrôle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="infos" class="container" style="margin-top:18px">
+    <div class="card">
+      <div class="body">
+        <h3>2) Vos informations</h3>
+        <div class="divider"></div>
+        <div class="row">
+          <div><label>Prénom*<input type="text" id="firstName" required></label></div>
+          <div><label>Nom*<input type="text" id="lastName" required></label></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label>E‑mail*<input type="email" id="email" required></label></div>
+          <div><label>Téléphone*<input type="tel" id="phone" required></label></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label>Adresse*<input type="text" id="address" required></label></div>
+          <div><label>Complément d’adresse<input type="text" id="address2"></label></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label>Ville*<input type="text" id="city" required></label></div>
+          <div><label>Code postal*<input type="text" id="zip" required></label></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label>IBAN (facultatif)<input type="text" id="iban" placeholder="FR76•••• •••• •••• •••• •••• •••"></label></div>
+          <div><label>BIC (facultatif)<input type="text" id="bic" placeholder="PSSTFRPPXXX"></label></div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="check">
+          <input type="checkbox" id="legal">
+          <label for="legal">
+            J’atteste être majeur, propriétaire du produit et avoir désactivé tout verrouillage (Apple ID / Google). 
+            J’accepte la vérification d’identité et les conditions ci‑dessous.
+          </label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div class="check"><input type="checkbox" id="rgpd"><label for="rgpd">J’accepte d’être contacté concernant ma demande (RGPD).</label></div>
+          <div class="check"><input type="checkbox" id="ibanLater"><label for="ibanLater">Je fournirai mes coordonnées bancaires plus tard.</label></div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="cta">
+          <button class="btn primary" id="submitBtn">Envoyer ma demande</button>
+          <button class="btn" id="downloadBtn" title="Télécharger un récapitulatif JSON de votre demande">Télécharger le récapitulatif</button>
+        </div>
+        <div id="okMsg" class="success">Merci ! Votre demande est prête. (A brancher à votre système : formulaire, email, CRM…)</div>
+        <p class="note">Envoi : dépôt boutique (Cissac‑Médoc) ou expédition point relais. Paiement par virement sous 24h ouvrées après validation en atelier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="container" style="margin-top:18px">
+    <div class="card">
+      <div class="body">
+        <h3>FAQ</h3>
+        <div class="divider"></div>
+        <p><strong>Comment est calculé le prix ?</strong><br>Sur la base du modèle, de la capacité et de l’état (fonctionnel, écran, face arrière, blocage opérateur). Un contrôle atelier confirme le montant.</p>
+        <p><strong>Que préparer avant l’envoi ?</strong><br>Sauvegarde, réinitialisation, déverrouillage compte Apple/Google, emballage soigné (papier bulle + carton compact).</p>
+        <p><strong>Comment suis‑je payé ?</strong><br>Virement bancaire sous 24h ouvrées après validation. Vous pouvez fournir l’IBAN plus tard.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div><strong>La Maison du Mobile</strong><br><span class="muted">7 rue des Anciens Combattants, 33112 Cissac‑Médoc</span></div>
+        <div><strong>Contact</strong><br><a href="tel:+33670531191">06 70 53 11 91</a></div>
+      </div>
+      <p class="note" style="margin-top:10px">© La Maison du Mobile — Estimation indicative, soumise à vérification en atelier. </p>
+    </div>
+  </footer>
+
+  <script>
+    // --- Data (simplified) ---
+    const CATALOG = {
+      "Apple": {
+        "iPhone 12": { capacities: ["64","128","256"], base: { "64": 180, "128": 210, "256": 240 } },
+        "iPhone 12 Pro": { capacities: ["128","256","512"], base: { "128": 300, "256": 340, "512": 380 } },
+        "iPhone 13": { capacities: ["128","256","512"], base: { "128": 360, "256": 400, "512": 440 } },
+        "iPhone 13 Pro": { capacities: ["128","256","512","1000"], base: { "128": 450, "256": 500, "512": 560, "1000": 620 } },
+        "iPhone 14": { capacities: ["128","256","512"], base: { "128": 470, "256": 520, "512": 580 } },
+        "iPhone 15": { capacities: ["128","256","512"], base: { "128": 570, "256": 630, "512": 690 } }
+      },
+      "Samsung": {
+        "Galaxy S21": { capacities:["128","256"], base:{ "128": 220, "256": 250 } },
+        "Galaxy S22": { capacities:["128","256"], base:{ "128": 300, "256": 340 } },
+        "Galaxy S23": { capacities:["128","256","512"], base:{ "128": 380, "256": 430, "512": 480 } },
+        "Galaxy A54": { capacities:["128","256"], base:{ "128": 140, "256": 170 } }
+      },
+      "Google": {
+        "Pixel 6": { capacities:["128","256"], base:{ "128": 180, "256": 210 } },
+        "Pixel 7": { capacities:["128","256"], base:{ "128": 260, "256": 300 } },
+        "Pixel 8": { capacities:["128","256"], base:{ "128": 380, "256": 430 } }
+      },
+      "Xiaomi":{
+        "Redmi Note 12":{ capacities:["64","128"], base:{ "64": 70, "128": 90 } },
+        "Mi 11":{ capacities:["128","256"], base:{ "128": 160, "256": 190 } }
+      },
+      "Huawei":{
+        "P30":{ capacities:["128"], base:{ "128": 110 } },
+        "P40":{ capacities:["128","256"], base:{ "128": 160, "256": 190 } }
+      },
+      "OPPO":{
+        "Reno 8":{ capacities:["128","256"], base:{ "128": 150, "256": 180 } }
+      }
+    };
+
+    const DEDUCTIONS = {
+      unlocked: { yes: 0, no: 0.15 },
+      working: { yes: 0, no: 0.60 },
+      screen: { like_new: 0.00, micro: 0.05, scratched: 0.15, broken: 0.50 },
+      back:   { like_new: 0.00, micro: 0.03, scratched: 0.10, broken: 0.30 }
+    };
+
+    const brandEl = document.getElementById('brand');
+    const modelEl = document.getElementById('model');
+    const capacityEl = document.getElementById('capacity');
+    const priceEl = document.getElementById('price');
+
+    // Init brand options
+    function initBrands(){
+      brandEl.innerHTML = '';
+      for(const b of Object.keys(CATALOG)){
+        const o = document.createElement('option'); o.value = b; o.textContent = b; brandEl.appendChild(o);
+      }
+      brandEl.value = 'Apple';
+      updateModels();
+    }
+
+    function updateModels(){
+      modelEl.innerHTML = '';
+      const models = Object.keys(CATALOG[brandEl.value]);
+      for(const m of models){ const o = document.createElement('option'); o.value = o.textContent = m; modelEl.appendChild(o); }
+      updateCapacities();
+    }
+    function updateCapacities(){
+      capacityEl.innerHTML = '';
+      const entry = CATALOG[brandEl.value][modelEl.value];
+      for(const c of entry.capacities){ const o = document.createElement('option'); o.value = o.textContent = c + ' Go'; capacityEl.appendChild(o); }
+      compute();
+    }
+
+    function getRadio(groupId){
+      const el = document.querySelector(`#${groupId} input:checked`);
+      return el ? el.value : null;
+    }
+    function setActivePills(){
+      document.querySelectorAll('.options').forEach(group=>{
+        group.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+        const checked = group.querySelector('input:checked');
+        if(checked) checked.closest('.pill').classList.add('active');
+      });
+    }
+
+    function compute(){
+      const brand = brandEl.value;
+      const model = modelEl.value;
+      const capacity = (capacityEl.value||'').replace(' Go','');
+      if(!brand || !model || !capacity){ priceEl.textContent = '—'; return; }
+      const base = CATALOG[brand][model].base[capacity];
+      let price = base;
+
+      const u = getRadio('unlocked') || 'yes';
+      const w = getRadio('working') || 'yes';
+      const s = getRadio('screen') || 'like_new';
+      const b = getRadio('back') || 'like_new';
+
+      const totalDeduction = DEDUCTIONS.unlocked[u] + DEDUCTIONS.working[w] + DEDUCTIONS.screen[s] + DEDUCTIONS.back[b];
+      price = Math.round(Math.max(5, base * (1 - totalDeduction)));
+
+      priceEl.textContent = price.toString();
+      setActivePills();
+      return {brand, model, capacity, price, unlocked:u, working:w, screen:s, back:b};
+    }
+
+    // Event wiring
+    brandEl.addEventListener('change', updateModels);
+    modelEl.addEventListener('change', updateCapacities);
+    capacityEl.addEventListener('change', compute);
+    document.querySelectorAll('#unlocked input,#working input,#screen input,#back input').forEach(i=>i.addEventListener('change', compute));
+    document.getElementById('toInfos').addEventListener('click', ()=>{
+      compute();
+      setTimeout(()=>document.getElementById('infos').scrollIntoView({behavior:'smooth'}), 50);
+    });
+
+    // Submit (no backend): show success + allow JSON download
+    document.getElementById('submitBtn').addEventListener('click', ()=>{
+      const est = compute();
+      const payload = {
+        ...est,
+        notes: document.getElementById('notes').value,
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        address2: document.getElementById('address2').value,
+        city: document.getElementById('city').value,
+        zip: document.getElementById('zip').value,
+        iban: document.getElementById('ibanLater').checked ? '(fournira plus tard)' : document.getElementById('iban').value,
+        bic: document.getElementById('ibanLater').checked ? '' : document.getElementById('bic').value,
+        legal: document.getElementById('legal').checked,
+        rgpd: document.getElementById('rgpd').checked,
+        timestamp: new Date().toISOString()
+      };
+      // basic checks
+      if(!payload.legal){ alert("Merci de cocher les conditions légales."); return; }
+      if(!payload.firstName || !payload.lastName || !payload.email || !payload.phone || !payload.address || !payload.city || !payload.zip){
+        alert("Veuillez renseigner les champs requis marqués *."); return;
+      }
+      // show success
+      document.getElementById('okMsg').style.display = 'block';
+      console.log('Demande de reprise', payload);
+      // In production: send via fetch('/api/reprise', {method:'POST', body: JSON.stringify(payload)})
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const est = compute();
+      const data = {
+        estimation: est,
+        notes: document.getElementById('notes').value,
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        address2: document.getElementById('address2').value,
+        city: document.getElementById('city').value,
+        zip: document.getElementById('zip').value,
+        iban: document.getElementById('ibanLater').checked ? '(fournira plus tard)' : document.getElementById('iban').value,
+        bic: document.getElementById('ibanLater').checked ? '' : document.getElementById('bic').value,
+        legal: document.getElementById('legal').checked,
+        rgpd: document.getElementById('rgpd').checked,
+        timestamp: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'demande-reprise-la-maison-du-mobile.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // On load
+    initBrands();
+    // default selections
+    document.querySelector('#unlocked input[value="yes"]').checked = true;
+    document.querySelector('#working input[value="yes"]').checked = true;
+    document.querySelector('#screen input[value="like_new"]').checked = true;
+    document.querySelector('#back input[value="like_new"]').checked = true;
+    compute();
+  </script>
+</body>
+</html>
